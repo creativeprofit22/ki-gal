@@ -1,0 +1,23 @@
+{
+  "name": "ki-gal",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "typecheck": "bun run --filter '*' typecheck && tsc --noEmit -p scripts",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "bun scripts/budget.ts 10000 bun test --parallel",
+    "check": "bun run typecheck && bun run lint && bun run format:check && bun run test"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "bun@1.4.5"
+}

@@ -21,16 +21,16 @@
 
 Every principle that can be checked is a test or a bench, not a sentence. When a rule here becomes checkable, add the check and name it in this table. Fill the "Check" column as each one lands.
 
-| Criterion                  | Check                                                       |
-| -------------------------- | ----------------------------------------------------------- |
-| Fast                       | `scripts/budget.ts` (test suite under 10 s); `/bench` time and CPU configs |
-| Light on memory            | `/bench` peak memory on hot paths (harness, generator)       |
-| Lean and mean              | dependency-ban test; `/bench` install config for each new dependency |
-| Secure                     | no-shell test; pre-commit secret scan (gitleaks)            |
+| Criterion                  | Check                                                                                                 |
+| -------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Fast                       | `scripts/budget.ts` (test suite under 10 s); `/bench` time and CPU configs                            |
+| Light on memory            | `/bench` peak memory on hot paths (harness, generator)                                                |
+| Lean and mean              | dependency-ban test; `/bench` install config for each new dependency                                  |
+| Secure                     | no-shell test; pre-commit secret scan (gitleaks)                                                      |
 | Reliable and deterministic | old-versus-new harness; generator byte-identical test; `/bench` failure count over repeated test runs |
-| Clean architecture         | core import-boundary test                                   |
-| No drift                   | enumeration tests (see Drift)                               |
-| Cheap in tokens (AX)       | benchmaxxxing agent mode (generator run)                    |
+| Clean architecture         | core import-boundary test                                                                             |
+| No drift                   | enumeration tests (see Drift)                                                                         |
+| Cheap in tokens (AX)       | benchmaxxxing agent mode (generator run)                                                              |
 
 ## Architecture (from ummea and supah-drivah)
 
@@ -98,7 +98,9 @@ Every principle that can be checked is a test or a bench, not a sentence. When a
 
 ## Commands
 
-- Not set up yet; the first Roadmap phase adds `bun run typecheck`, `lint`, `format:check`, `test` and `check` (all of them, also what CI runs).
+- `bun install`: install dependencies.
+- `bun run typecheck`, `bun run lint`, `bun run format` (writes), `bun run format:check`, `bun run test` (fails past 10 s).
+- `bun run check`: the gate; runs typecheck, lint, format:check and test (also what CI runs).
 
 ## Git and CI
 
