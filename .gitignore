@@ -29,3 +29,6 @@ desktop.ini
 
 # Logs
 *.log
+
+# Backup left by a killed scripts/edit-timing.ts run
+*.edit-timing.*
