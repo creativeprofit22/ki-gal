@@ -21,16 +21,16 @@
 
 Every principle that can be checked is a test or a bench, not a sentence. When a rule here becomes checkable, add the check and name it in this table. Fill the "Check" column as each one lands.
 
-| Criterion                  | Check                                                                                                 |
-| -------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Fast                       | `scripts/budget.ts` (test suite under 10 s); `/bench` time and CPU configs                            |
-| Light on memory            | `/bench` peak memory on hot paths (harness, generator)                                                |
-| Lean and mean              | dependency-ban test; `/bench` install config for each new dependency                                  |
-| Secure                     | no-shell test; pre-commit secret scan (gitleaks)                                                      |
-| Reliable and deterministic | old-versus-new harness; generator byte-identical test; `/bench` failure count over repeated test runs |
-| Clean architecture         | core import-boundary test                                                                             |
-| No drift                   | enumeration tests (see Drift)                                                                         |
-| Cheap in tokens (AX)       | benchmaxxxing agent mode (generator run)                                                              |
+| Criterion                  | Check                                                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Fast                       | `scripts/budget.ts` (test suite under 10 s); bench configs .gg/bench/test.json, .gg/bench/typecheck.json, .gg/bench/edit-loop.json |
+| Light on memory            | bench peak memory: .gg/bench/harness.json, .gg/bench/generator.json                                                                |
+| Lean and mean              | dependency-ban test; bench install config .gg/bench/install.json for each new dependency                                           |
+| Secure                     | no-shell test; pre-commit secret scan (gitleaks)                                                                                   |
+| Reliable and deterministic | old-versus-new harness; generator byte-identical test; bench failure count .gg/bench/flaky.json over repeated test runs            |
+| Clean architecture         | core import-boundary test                                                                                                          |
+| No drift                   | enumeration tests (see Drift)                                                                                                      |
+| Cheap in tokens (AX)       | benchmaxxxing agent mode (generator run)                                                                                           |
 
 ## Architecture (from ummea and supah-drivah)
 
