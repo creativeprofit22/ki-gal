@@ -12,19 +12,22 @@ Most builds rebuild the same things by hand, one at a time, with an agent. ki-ga
 - Dev-loop benchmark baseline with `/bench`, in `docs/benchmarks/dev-loop.md`.
 - Criteria checks: import boundary, dependency ban, no shell strings, secrets, test budget.
 - The registry pattern: definition schema, registry with unique ids, runner, and descriptions that give agent tools and JSON Schema from the same definition.
-- The harness: seeded random inputs generated from zod schemas, two versions compared as JSON, any language that reads and writes JSON on standard input and output.
+- The harness: seeded random inputs generated from definition schemas, two versions compared as JSON (TypeScript only in version 1).
 - Enumeration tests for every list that crosses a boundary.
+- One shell contract with a fake: the generator writes files through it, so tests never touch the real disk.
 - A reusable gate shape (path pattern, file-read precondition, refusal that names the next command), unused until an agent actually skips a step.
 - One generator: "add a definition" (schema entry, test and wiring).
+- Proof the kit works: a benchmaxxxing agent run comparing an agent adding definitions with and without the generator (success, tokens, estimated cost).
 
 ## Later, in rough order
 
 1. Retrofit old builds: first run ki-gal's criteria checks on an old build as an audit; then a same-language port through the spec.
 2. Port extractor: reads existing TypeScript into definitions. Proven first by a round trip: extract a TypeScript build, regenerate TypeScript, compare.
-3. A second target (Rust): generated types from the same schemas; function bodies ported one at a time, verified by the harness against the TypeScript original.
+3. A second target (Rust): generated types from the same schemas; the harness gains a JSON-over-standard-input runner for other languages; function bodies ported one at a time, verified against the TypeScript original.
 4. Build insight cards: small deterministic detectors that turn repeated work into a suggestion with one action (for example, "5 one-off edit scripts this week: make a generator", "tests went from 3 s to 8 s after this commit"). Git is the undo.
 5. Connect `/unbox2` to the benchmark tool, so new ideas are tested, not just listed.
-6. AX measurement: benchmaxxxing agent mode comparing tool and instruction variants by success, tokens and estimated cost.
+6. AX measurement beyond the generator: benchmaxxxing agent mode comparing tool and instruction variants by success, tokens and estimated cost.
+7. Improvement loops: benchmaxxxing's loop mode (an agent edits allowed files, tests and bench decide, held-out items catch overfitting) as the evaluator for /unbox2 ideas.
 
 ## Settled decisions
 

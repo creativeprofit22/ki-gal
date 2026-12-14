@@ -3,6 +3,7 @@
 !.gg/bench/
 .gg/bench/*
 !.gg/bench/*.json
+!.gg/bench/agent-generator/
 !.gg/commands/
 !.gg/skills/
 

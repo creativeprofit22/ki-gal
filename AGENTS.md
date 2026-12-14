@@ -23,13 +23,14 @@ Every principle that can be checked is a test or a bench, not a sentence. When a
 
 | Criterion                  | Check                                                       |
 | -------------------------- | ----------------------------------------------------------- |
-| Fast                       | `scripts/budget.ts` (test suite under 10 s); `/bench` configs |
-| Lean and mean              | dependency-ban test; new dependency needs a `/bench` timing |
-| Secure                     | no-shell test; secrets test                                 |
-| Reliable and deterministic | old-versus-new harness; same-input-same-hash test           |
+| Fast                       | `scripts/budget.ts` (test suite under 10 s); `/bench` time and CPU configs |
+| Light on memory            | `/bench` peak memory on hot paths (harness, generator)       |
+| Lean and mean              | dependency-ban test; `/bench` install config for each new dependency |
+| Secure                     | no-shell test; pre-commit secret scan (gitleaks)            |
+| Reliable and deterministic | old-versus-new harness; generator byte-identical test; `/bench` failure count over repeated test runs |
 | Clean architecture         | core import-boundary test                                   |
 | No drift                   | enumeration tests (see Drift)                               |
-| Cheap in tokens            | benchmaxxxing agent mode (later)                            |
+| Cheap in tokens (AX)       | benchmaxxxing agent mode (generator run)                    |
 
 ## Architecture (from ummea and supah-drivah)
 
@@ -79,6 +80,7 @@ Every principle that can be checked is a test or a bench, not a sentence. When a
 - Unit test suite: under 10 s; `bun run test` fails past it.
 - Edit-to-test loop: under 20 s.
 - A slow test is a bug: fix or split it, don't skip it.
+- `/bench` measures more than speed: time, CPU, peak memory, failure counts, any number a command prints as `BENCH <name>=<n>`, and agent runs (success, tokens, estimated cost). Use the measure that fits the criterion.
 - Every speed number comes from `/bench` (`bench run .gg/bench/<name>.json`; else `bun E:/Projects/benchmaxxxing/bin/bench.ts`). Quote its output as printed; never compute or round numbers yourself.
 - Dev-loop configs live in `.gg/bench/`; the baseline goes in `docs/benchmarks/dev-loop.md`.
 - Roadmap phases that touch a hot path (generators, harness, dev loop) put a `/bench` run in doneWhen; results go in `docs/benchmarks/`.
