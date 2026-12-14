@@ -8,6 +8,9 @@ const coreDir = resolve(import.meta.dir, "..");
 // The two scanner tests must read files themselves, so they are the only exemptions.
 const scanners = new Set(["boundary.test.ts", "dependency-ban.test.ts"]);
 
+// Same extension set as dependency-ban.test.ts so no core file escapes either scan.
+const CORE_GLOB = "src/**/*.{ts,tsx,mts,cts}";
+
 const forbiddenPackages = [
   /^(node:)?fs(\/promises)?$/,
   /^(node:)?(http|https|http2|net|dgram|dns|tls)$/,
@@ -42,7 +45,7 @@ function forbiddenImports(source: string, fileDir: string): string[] {
 
 async function coreFiles(): Promise<string[]> {
   const files: string[] = [];
-  for await (const rel of new Glob("src/**/*.{ts,tsx}").scan(coreDir)) {
+  for await (const rel of new Glob(CORE_GLOB).scan(coreDir)) {
     const name = rel.replaceAll("\\", "/").split("/").pop() ?? "";
     if (!scanners.has(name)) files.push(rel.replaceAll("\\", "/"));
   }
@@ -52,6 +55,8 @@ async function coreFiles(): Promise<string[]> {
 describe("packages/core import boundary", () => {
   test("the scan finds core source", async () => {
     expect(await coreFiles()).toContain("src/index.ts");
+    for (const ext of ["ts", "tsx", "mts", "cts"])
+      expect(new Glob(CORE_GLOB).match(`src/a/b.${ext}`)).toBe(true);
   });
 
   test("the matcher flags planted bad imports and passes good ones", () => {

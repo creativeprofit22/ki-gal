@@ -4,6 +4,8 @@ import { join, resolve } from "node:path";
 
 // Process launches go through Bun.spawn with an argument array; nothing reaches a shell.
 const root = resolve(import.meta.dir, "..");
+const SOURCE_GLOB = "{packages,scripts}/**/*.{ts,tsx,mts,cts,js,mjs,cjs}";
+const TEST_FILE = /\.test\.[cm]?[jt]sx?$/;
 
 const forbidden: [string, RegExp][] = [
   ["shell option", /\bshell\s*:/],
@@ -17,9 +19,9 @@ const forbidden: [string, RegExp][] = [
 
 async function sourceFiles(): Promise<string[]> {
   const files: string[] = [];
-  for await (const raw of new Glob("{packages,scripts}/**/*.ts").scan(root)) {
+  for await (const raw of new Glob(SOURCE_GLOB).scan(root)) {
     const rel = raw.replaceAll("\\", "/");
-    if (rel.endsWith(".test.ts") || rel.includes("node_modules/")) continue;
+    if (TEST_FILE.test(rel) || rel.includes("node_modules/")) continue;
     files.push(rel);
   }
   return files.sort();
@@ -29,6 +31,10 @@ test("the scan covers packages and scripts", async () => {
   expect(await sourceFiles()).toEqual(
     expect.arrayContaining(["scripts/budget.ts", "packages/core/src/index.ts"]),
   );
+  for (const ext of ["ts", "tsx", "mts", "cts", "js", "mjs", "cjs"]) {
+    expect(new Glob(SOURCE_GLOB).match(`scripts/a.${ext}`)).toBe(true);
+    expect(TEST_FILE.test(`scripts/a.test.${ext}`)).toBe(true);
+  }
 });
 
 test("no source file hands a command line to a shell", async () => {

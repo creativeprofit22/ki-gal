@@ -5,10 +5,14 @@ import { dirname, join, resolve, sep } from "node:path";
 // Core's only runtime dependency may be zod; adding one means editing this list on purpose.
 const ALLOWED_RUNTIME = ["zod"];
 
+// Same extension set as boundary.test.ts so no core file escapes either scan.
+const CORE_GLOB = "**/*.{ts,tsx,mts,cts}";
+const TEST_FILE = /\.test\.[cm]?[jt]sx?$/;
+
 const srcDir = import.meta.dir;
 const shipped: [string, string][] = [];
-for await (const rel of new Glob("**/*.ts").scan(srcDir)) {
-  if (rel.endsWith(".test.ts")) continue;
+for await (const rel of new Glob(CORE_GLOB).scan(srcDir)) {
+  if (TEST_FILE.test(rel)) continue;
   shipped.push([rel.replaceAll("\\", "/"), await Bun.file(join(srcDir, rel)).text()]);
 }
 
@@ -53,6 +57,11 @@ function bannedGlobals(code: string): string[] {
 describe("core dependency ban", () => {
   test("finds the package source", () => {
     expect(shipped.map(([rel]) => rel)).toContain("index.ts");
+    for (const ext of ["ts", "tsx", "mts", "cts"]) {
+      expect(new Glob(CORE_GLOB).match(`a/b.${ext}`)).toBe(true);
+      expect(TEST_FILE.test(`a/b.test.${ext}`)).toBe(true);
+    }
+    expect(TEST_FILE.test("a/latest.ts")).toBe(false);
   });
 
   test(`runtime dependencies are only ${ALLOWED_RUNTIME.join(", ")}`, async () => {
