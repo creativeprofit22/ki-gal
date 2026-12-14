@@ -1,0 +1,14 @@
+{
+  "candidates": [
+    { "name": "base", "command": "bash", "args": ["-c", "cd \"${KIGAL_BASE_DIR:-.}\" && bun test --parallel"] },
+    { "name": "yours", "command": "bash", "args": ["-c", "bun test --parallel"] }
+  ],
+  "items": ["all"],
+  "metric": "wallMs",
+  "direction": "lower",
+  "minEffect": 0.05,
+  "maxRuns": 20,
+  "timeoutFactor": 20,
+  "onFailure": "count",
+  "seed": 1
+}
