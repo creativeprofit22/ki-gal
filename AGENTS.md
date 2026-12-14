@@ -25,10 +25,10 @@ Every principle that can be checked is a test or a bench, not a sentence. When a
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Fast                       | `scripts/budget.ts` (test suite under 10 s); bench configs .gg/bench/test.json, .gg/bench/typecheck.json, .gg/bench/edit-loop.json |
 | Light on memory            | bench peak memory: .gg/bench/harness.json, .gg/bench/generator.json                                                                |
-| Lean and mean              | dependency-ban test; bench install config .gg/bench/install.json for each new dependency                                           |
-| Secure                     | no-shell test; pre-commit secret scan (gitleaks)                                                                                   |
+| Lean and mean              | `packages/core/src/dependency-ban.test.ts`; bench install config .gg/bench/install.json for each new dependency                    |
+| Secure                     | `scripts/no-shell.test.ts`; pre-commit secret scan (gitleaks in `.githooks/pre-commit`)                                            |
 | Reliable and deterministic | old-versus-new harness; generator byte-identical test; bench failure count .gg/bench/flaky.json over repeated test runs            |
-| Clean architecture         | core import-boundary test                                                                                                          |
+| Clean architecture         | `packages/core/src/boundary.test.ts`                                                                                               |
 | No drift                   | enumeration tests (see Drift)                                                                                                      |
 | Cheap in tokens (AX)       | benchmaxxxing agent mode (generator run)                                                                                           |
 
